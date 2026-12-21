@@ -12,7 +12,7 @@ A crate with tests names the library in its dev-dependencies:
 
 ```toml
 [dev-dependencies]
-testing = "0.1"
+testing = "0.2"
 ```
 
 and each `_test.kf` file imports what it uses:

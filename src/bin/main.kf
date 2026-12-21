@@ -1,4 +1,3 @@
-import alloc.list.*
 import core.display.println
 import std.process.Command
 
@@ -6,9 +5,9 @@ import std.process.Command
 /// does. Each program reports its own tests.
 fun main(): int32 {
     var args = List.new<String>()
-    while i in 0..arg_count() { args.push(String.from(arg_at(i))) }
+    while i in 0..Args.count() { args.push(String.from(Args.at(i))) }
     val options = parse_options(&args)
-    if options.error.as_str().byte_len() > 0 {
+    if options.error.byte_len() > 0 {
         println("komp-test: ${options.error}")
         println("usage: komp-test <program>... [--filter <substring>]")
         return 2
@@ -16,9 +15,9 @@ fun main(): int32 {
     var failed = 0
     while program in &options.programs {
         var command = Command.new(program.as_str())
-        if options.filter.as_str().byte_len() > 0 {
+        if options.filter.byte_len() > 0 {
             command.arg("--filter")
-            command.arg(options.filter.as_str())
+            command.arg(options.filter)
         }
         if !command.status().success() { failed = failed + 1 }
     }

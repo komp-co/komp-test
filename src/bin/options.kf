@@ -1,8 +1,6 @@
 // What `komp-test` was asked to run: the test programs, and the filter each
 // of them is handed.
 
-import alloc.list.*
-
 pub struct Options {
     /// Test programs, as `komp build` produced them.
     pub var programs: List<String>

@@ -1,4 +1,3 @@
-import alloc.list.*
 import core.assert.assert_eq
 import testing.test
 
