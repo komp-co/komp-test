@@ -1,8 +1,8 @@
 [project]
 name = "komp_test"
 description = "Test runner for KFlat, and `testing`, the library tests are written against"
-version = "0.1.0"
-kflat = "0.23"
+version = "0.2.0"
+kflat = "0.29"
 
 [lib]
 name = "testing"
